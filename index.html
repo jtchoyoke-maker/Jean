@@ -1,0 +1,38 @@
+<div class="amounts" role="group" aria-label="Choisir un montant en dollars américains">
+  <button class="amt-btn active" type="button" data-amount="5" aria-pressed="true">$5 USD</button>
+  <button class="amt-btn" type="button" data-amount="10" aria-pressed="false">$10 USD</button>
+  <button class="amt-btn" type="button" data-amount="20" aria-pressed="false">$20 USD</button>
+</div>
+
+<a class="cta" id="donate-link" href="https://ko-fi.com/jeantch?amount=5">
+  Faire un don de $5 USD
+</a>
+
+<script>
+  const CHECKOUT_URL = "https://ko-fi.com/jeantch";
+  const buttons = document.querySelectorAll(".amt-btn");
+  const donateLink = document.querySelector("#donate-link");
+
+  function setDonationAmount(amount) {
+    const checkoutUrl = new URL(CHECKOUT_URL);
+    checkoutUrl.searchParams.set("amount", amount);
+    donateLink.href = checkoutUrl.toString();
+    donateLink.textContent = `Faire un don de ${amount} USD`;
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const amount = button.dataset.amount;
+
+      buttons.forEach((item) => {
+        const isActive = item === button;
+        item.classList.toggle("active", isActive);
+        item.setAttribute("aria-pressed", String(isActive));
+      });
+
+      setDonationAmount(amount);
+    });
+  });
+
+  setDonationAmount(document.querySelector(".amt-btn.active").dataset.amount);
+</script>
