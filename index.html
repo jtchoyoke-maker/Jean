@@ -6,15 +6,16 @@
   <title>FluxMortal — Page de Dons</title>
   <style>
     :root {
-      --bg: #040c14;
-      --panel: #081826;
-      --panel-2: #0a1f30;
-      --cyan: #00d9ff;
-      --cyan-bright: #5be9ff;
-      --green: #16a34a;
-      --text: #f3f9ff;
-      --muted: #9bb8cf;
-      --line: rgba(0, 217, 255, 0.28);
+      --bg: #040a12;
+      --card: #081526;
+      --card-2: #0a1b30;
+      --neon: #00d9ff;
+      --neon-bright: #5ce8ff;
+      --neon-soft: rgba(0, 217, 255, 0.24);
+      --live: #16c784;
+      --text: #f3f8ff;
+      --muted: #9cb4cf;
+      --border: rgba(0, 217, 255, 0.35);
     }
 
     * { box-sizing: border-box; }
@@ -22,159 +23,151 @@
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 20px 14px 40px;
+      padding: 20px 14px 36px;
       background:
         radial-gradient(circle at 50% 0%, rgba(0, 217, 255, 0.22), transparent 52%),
-        repeating-linear-gradient(
-          0deg,
-          rgba(255, 255, 255, 0.015) 0px,
-          rgba(255, 255, 255, 0.015) 1px,
-          transparent 1px,
-          transparent 28px
-        ),
-        var(--bg);
+        linear-gradient(180deg, #061322 0%, var(--bg) 70%);
       color: var(--text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
     }
 
     .wrap {
       width: 100%;
       max-width: 440px;
-      margin: 0 auto;
-      display: grid;
+      display: flex;
+      flex-direction: column;
       gap: 16px;
     }
 
     .card {
-      background: linear-gradient(180deg, rgba(13, 36, 56, 0.92), rgba(6, 17, 28, 0.96));
-      border: 1px solid var(--line);
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 22px;
       padding: 24px 20px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 28px rgba(0, 217, 255, 0.12);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 217, 255, 0.12);
+      text-align: center;
     }
-
-    .hero { text-align: center; }
 
     .avatar-box {
       position: relative;
-      width: 96px;
-      height: 96px;
+      width: 112px;
+      height: 112px;
       margin: 0 auto 18px;
       border-radius: 24px;
-      background: #071222;
-      border: 2px solid var(--cyan);
-      box-shadow: 0 0 26px rgba(0, 217, 255, 0.45);
-      display: grid;
-      place-items: center;
-      overflow: visible;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--neon-bright), #2563eb);
+      box-shadow: 0 0 26px var(--neon-soft);
     }
 
-    .avatar-box img {
+    .avatar-inner {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      border-radius: 22px;
-      display: none;
-    }
-
-    .avatar-fallback {
-      font-size: 2.2rem;
-      line-height: 1;
+      border-radius: 21px;
+      background: #071222;
+      display: grid;
+      place-items: center;
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--neon-bright);
     }
 
     .live-pill {
       position: absolute;
-      bottom: -9px;
       right: -8px;
+      bottom: -6px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--green);
-      color: #ffffff;
+      background: #071f1a;
+      border: 1px solid rgba(22, 199, 132, 0.55);
+      color: #6ef0bd;
       font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.08em;
-      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.45);
     }
 
     .live-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #86efac;
+      background: var(--live);
     }
 
     .role-badge {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 14px;
+      gap: 6px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(0, 217, 255, 0.12);
-      border: 1px solid rgba(0, 217, 255, 0.42);
-      color: var(--cyan-bright);
-      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      background: rgba(0, 217, 255, 0.08);
+      color: var(--neon-bright);
+      font-size: 0.84rem;
       font-weight: 700;
       margin-bottom: 16px;
     }
 
     h1 {
-      margin: 0 0 12px;
-      font-size: 2.1rem;
-      line-height: 1.1;
+      margin: 0 0 14px;
+      font-size: 2rem;
+      line-height: 1.12;
       font-weight: 900;
     }
 
     h1 span {
       display: block;
-      color: var(--cyan-bright);
-      text-shadow: 0 0 18px rgba(0, 217, 255, 0.35);
+      color: var(--neon-bright);
+      text-shadow: 0 0 16px rgba(0, 217, 255, 0.35);
     }
 
     .bio {
-      margin: 0 0 22px;
+      margin: 0 0 20px;
       color: var(--muted);
       font-size: 0.96rem;
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
     .goal-box {
-      background: rgba(4, 13, 23, 0.72);
+      background: var(--card-2);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 16px;
       text-align: left;
     }
 
     .goal-label {
       font-size: 0.72rem;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
-      text-align: center;
       margin-bottom: 6px;
     }
 
     .goal-title {
       font-size: 1rem;
-      font-weight: 800;
-      text-align: center;
+      font-weight: 700;
       margin-bottom: 10px;
     }
 
     .goal-figures {
-      display: flex;
-      justify-content: center;
-      align-items: baseline;
-      gap: 6px;
-      margin-bottom: 10px;
+      font-size: 1.25rem;
       font-weight: 800;
+      margin-bottom: 10px;
     }
 
-    .goal-current { color: var(--cyan-bright); font-size: 1.35rem; }
-    .goal-target { color: var(--muted); font-size: 1rem; }
+    .goal-figures strong {
+      color: var(--neon-bright);
+    }
+
+    .goal-figures span {
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
 
     .bar {
       width: 100%;
@@ -186,121 +179,112 @@
     }
 
     .bar-fill {
-      width: 62%;
+      width: 0%;
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #0077ff, var(--cyan-bright));
+      background: linear-gradient(90deg, var(--neon), var(--neon-bright));
     }
 
     .goal-meta {
       display: flex;
       justify-content: space-between;
+      gap: 8px;
       font-size: 0.8rem;
       color: var(--muted);
+      flex-wrap: wrap;
     }
 
     .donate-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
     .donate-title {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
+      text-align: left;
     }
 
     .currency-pill {
       padding: 6px 12px;
       border-radius: 999px;
+      border: 1px solid var(--border);
       background: rgba(0, 217, 255, 0.12);
-      border: 1px solid rgba(0, 217, 255, 0.35);
-      color: var(--cyan-bright);
+      color: var(--neon-bright);
       font-size: 0.82rem;
       font-weight: 800;
     }
 
-    .grid {
+    .amounts {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
-    .amt {
-      padding: 13px 6px;
+    .amt-btn {
+      padding: 13px 8px;
       border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--panel-2);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
       color: var(--text);
-      font-weight: 800;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .amt.active {
-      border-color: var(--cyan-bright);
-      background: rgba(0, 217, 255, 0.22);
-      box-shadow: 0 0 16px rgba(0, 217, 255, 0.28);
+    .amt-btn.active {
+      background: var(--neon-soft);
+      border-color: var(--neon-bright);
+      box-shadow: 0 0 14px var(--neon-soft);
     }
 
     .cta {
       display: block;
       width: 100%;
-      text-align: center;
-      padding: 15px;
+      padding: 15px 16px;
       border-radius: 14px;
-      background: linear-gradient(90deg, var(--cyan), var(--cyan-bright));
-      color: #03121e;
-      font-weight: 900;
+      background: linear-gradient(90deg, var(--neon), var(--neon-bright));
+      color: #03101c;
       font-size: 1rem;
+      font-weight: 900;
       text-decoration: none;
     }
 
-    .foot {
-      margin-top: 10px;
-      text-align: center;
-      font-size: 0.8rem;
+    .note {
+      margin: 12px 0 0;
+      font-size: 0.82rem;
       color: var(--muted);
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <section class="card hero">
+    <section class="card">
       <div class="avatar-box">
-        <!-- Optionnel : dépose une image avatar.png à la racine du dépôt Jean pour remplacer l'icône -->
-        <img id="avatar-img" src="avatar.png" alt="Avatar FluxMortal" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" onerror="this.style.display='none';" />
-        <span class="avatar-fallback">🎧</span>
-        <span class="live-pill"><span class="live-dot"></span>LIVE</span>
+        <div class="avatar-inner">FM</div>
+        <div class="live-pill"><span class="live-dot"></span>LIVE</div>
       </div>
 
-      <div class="role-badge">🎮 Créateur Gaming &amp; Lives</div>
+      <div class="role-badge">Créateur Gaming &amp; Lives</div>
 
-      <h1>
-        Soutenir
-        <span>FluxMortal</span>
-      </h1>
+      <h1>Soutenir <span>FluxMortal</span></h1>
 
       <p class="bio">
-        Merci d'être là à chaque vidéo et chaque live ! Chaque don m'aide directement
-        à améliorer la qualité audio, le setup gaming et à créer encore plus de contenu
-        pour la communauté.
+        Merci d'être là à chaque vidéo et chaque live ! Chaque don m'aide directement à améliorer la qualité audio, le setup gaming et à créer encore plus de contenu pour la communauté.
       </p>
 
       <div class="goal-box">
         <div class="goal-label">Objectif en cours</div>
-        <div class="goal-title">🎙️ Nouveau micro pro &amp; upgrade setup</div>
-        <div class="goal-figures">
-          <span class="goal-current">$185</span>
-          <span class="goal-target">/ $300 USD</span>
-        </div>
+        <div class="goal-title">Nouveau micro pro &amp; upgrade setup</div>
+        <div class="goal-figures"><strong>$0</strong> <span>/ $300 USD</span></div>
         <div class="bar"><div class="bar-fill"></div></div>
         <div class="goal-meta">
-          <span>62% atteint</span>
+          <span>0% atteint</span>
           <span>100% sécurisé • Merci la team 💙</span>
         </div>
       </div>
@@ -312,39 +296,45 @@
         <span class="currency-pill">Devise : USD ($)</span>
       </div>
 
-      <div class="grid" role="group" aria-label="Montants en USD">
-        <button class="amt active" type="button" data-amount="5">$5</button>
-        <button class="amt" type="button" data-amount="10">$10</button>
-        <button class="amt" type="button" data-amount="20">$20</button>
+      <div class="amounts" role="group" aria-label="Choisir un montant en USD">
+        <button class="amt-btn active" type="button" data-amount="5" aria-pressed="true">$5 USD</button>
+        <button class="amt-btn" type="button" data-amount="10" aria-pressed="false">$10 USD</button>
+        <button class="amt-btn" type="button" data-amount="20" aria-pressed="false">$20 USD</button>
       </div>
 
-      <a class="cta" id="kofi-cta" href="https://ko-fi.com/jeantchoyoke?amount=5" rel="noopener noreferrer">
-        Continuer sur Ko-fi ($5 USD)
+      <a class="cta" id="donate-link" href="https://ko-fi.com/jeantchoyoke?amount=5" rel="noopener noreferrer">
+        Faire un don de $5 USD
       </a>
 
-      <p class="foot">Redirection vers ko-fi.com/jeantchoyoke</p>
+      <p class="note">Redirection sécurisée vers ko-fi.com/jeantchoyoke</p>
     </section>
   </div>
 
   <script>
-    const KOFI_URL = "https://ko-fi.com/jeantchoyoke";
-    const buttons = document.querySelectorAll(".amt");
-    const cta = document.querySelector("#kofi-cta");
+    const CHECKOUT_URL = "https://ko-fi.com/jeantchoyoke";
+    const buttons = document.querySelectorAll(".amt-btn");
+    const donateLink = document.querySelector("#donate-link");
 
     function updateLink(amount) {
-      const url = new URL(KOFI_URL);
+      const url = new URL(CHECKOUT_URL);
       url.searchParams.set("amount", amount);
-      cta.href = url.toString();
-      cta.textContent = `Continuer sur Ko-fi ($${amount} USD)`;
+      donateLink.href = url.toString();
+      donateLink.textContent = `Faire un don de $${amount} USD`;
     }
 
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        buttons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        updateLink(btn.dataset.amount);
+        const amount = btn.dataset.amount;
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        updateLink(amount);
       });
     });
+
+    updateLink("5");
   </script>
 </body>
 </html>
