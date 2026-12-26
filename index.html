@@ -96,4 +96,87 @@
       transform: translateY(-1px);
     }
 
-    .
+    .amt-btn.active {
+      background: var(--neon-soft);
+      border-color: var(--neon-bright);
+      color: #ffffff;
+      box-shadow: 0 0 16px var(--neon-soft);
+    }
+
+    .cta {
+      display: block;
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 13px;
+      background: linear-gradient(90deg, var(--neon), var(--neon-bright));
+      color: #03101c;
+      font-size: 1rem;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 0 22px rgba(0, 217, 255, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 28px rgba(0, 217, 255, 0.55);
+    }
+
+    .note {
+      margin-top: 14px;
+      margin-bottom: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">FluxMortal</div>
+    <h1>Soutenir la chaîne</h1>
+    <p>Choisis un montant en USD puis poursuis sur Ko-fi pour envoyer ton soutien.</p>
+
+    <div class="amounts" role="group" aria-label="Choisir un montant en dollars américains">
+      <button class="amt-btn active" type="button" data-amount="5" aria-pressed="true">$5 USD</button>
+      <button class="amt-btn" type="button" data-amount="10" aria-pressed="false">$10 USD</button>
+      <button class="amt-btn" type="button" data-amount="20" aria-pressed="false">$20 USD</button>
+    </div>
+
+    <a class="cta" id="donate-link" href="https://ko-fi.com/jeantchoyoke?amount=5" rel="noopener noreferrer">
+      Faire un don de $5 USD
+    </a>
+
+    <p class="note">Redirection sécurisée vers ko-fi.com/jeantchoyoke</p>
+  </main>
+
+  <script>
+    const CHECKOUT_URL = "https://ko-fi.com/jeantchoyoke";
+    const buttons = document.querySelectorAll(".amt-btn");
+    const donateLink = document.querySelector("#donate-link");
+
+    function setDonationAmount(amount) {
+      const checkoutUrl = new URL(CHECKOUT_URL);
+      checkoutUrl.searchParams.set("amount", amount);
+      donateLink.href = checkoutUrl.toString();
+      donateLink.textContent = `Faire un don de $${amount} USD`;
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const amount = button.dataset.amount;
+        buttons.forEach((item) => {
+          const isActive = item === button;
+          item.classList.toggle("active", isActive);
+          item.setAttribute("aria-pressed", String(isActive));
+        });
+        setDonationAmount(amount);
+      });
+    });
+
+    const initialButton = document.querySelector(".amt-btn.active");
+    if (initialButton) {
+      setDonationAmount(initialButton.dataset.amount);
+    }
+  </script>
+</body>
+</html>
